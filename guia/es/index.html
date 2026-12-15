@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confere Agachamento — la mirada de un entrenador en el video de tu celular</title>
+<meta name="description" content="¿Entrenas en casa sin que nadie te vea? Graba tu sentadilla, marca la cadera, la rodilla y el tobillo y descubre si bajaste lo suficiente o si la rodilla se fue hacia adentro. Gratis, desde el navegador.">
+<meta property="og:title" content="Confere Agachamento: la mirada de un entrenador en tu celular">
+<meta property="og:description" content="Graba, marca 3 puntos y mira el ángulo de la rodilla. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/confere-agachamento/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/confere-agachamento/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/confere-agachamento/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/confere-agachamento/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan svg{display:block;width:100%;height:auto;max-height:300px}
+.scan .chao{stroke:var(--line);stroke-width:3}
+.scan .corpo{fill:none;stroke:var(--txt);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.scan .corpo.fraco{stroke:var(--mut);opacity:.5}
+.scan .corpo.alerta{stroke:#F0918A}
+.scan .cab{fill:var(--txt)}
+.scan .pt{fill:var(--amb)}
+.scan .pt.alerta{fill:#F0918A}
+.scan .guia{stroke:#38bdf8;stroke-width:2;stroke-dasharray:6 5}
+.scan .ang{fill:var(--amb);font:800 18px Sora,sans-serif}
+.scan .ang.ok{fill:#7CE0C6}
+.scan .ang.ruim{fill:#F0918A}
+.scan g.pose[data-at]{opacity:0}
+.scan g.pose[data-at].on{opacity:1}
+.scan g.pose[data-at].on:has(~ g.pose.on){opacity:0}
+.scan .leg{margin:.4em 0 0;font-size:.95rem;color:var(--txt)}
+.c-lista .chk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.c-lista .chk li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.98rem}
+.c-lista .chk li.on{border-color:var(--amb)}
+.c-lista .cx{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:800;font-size:.8rem}
+.c-lista .chk li.on .cx{border-color:var(--amb);background:var(--amb);color:#1a1206}
+.video916{margin-top:26px;position:relative;aspect-ratio:9/16;width:min(100%,360px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video916 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.light .scan .ang.ok{fill:#0E6B55}
+body.light .scan .ang.ruim,body.light .scan .corpo.alerta{stroke:#A83426;fill:#A83426}
+body.light .scan .corpo.alerta{fill:none}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🪞 confere-agachamento</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las 3 partes</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#video">Video</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Confere Agachamento</span> <span class="esp">La mirada de tu entrenador en el video de tu celular</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Entrenas en casa.</span> <span class="l">Nadie ve tu rodilla.</span> <span class="l">El medidor sí la ve.</span></span>
+</h1>
+<p class="lead">Hay entrenadores que ya usan un espejo con inteligencia artificial. Mide el ángulo de la rodilla y avisa si se mueve hacia adentro. Pero el espejo es caro. Confere Agachamento hace el mismo cálculo con el video de tu celular. Marcas la cadera, la rodilla y el tobillo. El medidor te dice si bajaste lo suficiente o si la rodilla se movió hacia adentro.</p>
+</div>
+<figure class="f2"><img alt="Banner de Confere Agachamento: la mirada de tu entrenador en el video de tu celular" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="https://inematds.github.io/confere-agachamento/kit/medidor.html" target="_blank" rel="noopener">Abrir el medidor</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. El medidor se abre en el navegador, sin instalar nada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tu video se queda en tu dispositivo. El cálculo se hace ahí mismo.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El cálculo pasó 15 de 15 pruebas el 15 de diciembre de 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Mujer en el punto más bajo de una sentadilla en la sala de su casa, con el celular apoyado en el piso grabando de lado" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres saber si haces bien la sentadilla cuando entrenas en casa sin que nadie te vea.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>el medidor de lado: te dice si bajaste hasta alcanzar el ángulo objetivo de la rodilla;</li>
+<li>el medidor de frente: te dice si la rodilla se movió hacia adentro;</li>
+<li>la lista de verificación: qué revisar antes de pagar por un espejo o una app de entrenamiento con cámara.</li>
+</ul>
+<p class="mut">El medidor se abre en el navegador de tu computadora o celular. Graba tu sentadilla, pausa el video en el punto más bajo y marca tres puntos.</p>
+<h2 style="margin-top:44px">Qué hace el espejo con IA</h2>
+<p class="sub">La empresa china Fiture lanzó en 2020 el Espejo Mágico, un espejo de pared con cámara e inteligencia artificial (IA). Mientras entrenas, el instructor aparece junto a tu reflejo. La cámara cuenta las repeticiones y te da indicaciones sobre tu postura, como "flexiona las rodillas hasta 90 grados". Para darte esa indicación, calcula el ángulo entre el muslo y la espinilla.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> el transportador de la escuela. El espejo detecta por sí solo los puntos de tu cuerpo y mide el ángulo. Aquí marcas los puntos en el video y el medidor calcula el ángulo como lo harías con un transportador.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Hombre de unos 45 años haciendo una sentadilla en la sala de su casa, con el celular apoyado en el piso" class="quem-img" height="507" loading="lazy" src="../assets/quem-casa.jpg" width="760"/>
+<h3>Entrenas en casa con un video en el celular</h3>
+<p>Apoyas el celular en el piso para seguir la clase y nadie te ve entrenar. La espalda se curva, la rodilla se tuerce y solo te das cuenta cuando te duele.</p>
+<p class="usa">Usa el medidor de lado y de frente</p></article>
+<article class="pub"><img alt="Mujer de unos 40 años mirando un espejo de pared en la sala mientras piensa si comprarlo" class="quem-img" height="507" loading="lazy" src="../assets/quem-compra.jpg" width="760"/>
+<h3>Estás pensando en comprar un espejo o una app con cámara</h3>
+<p>Suena bien tener un entrenador personal en la pared, pero el equipo y la cuota mensual cuestan. Quieres saber qué revisar antes de pagar.</p>
+<p class="usa">Usa la lista de verificación y la prueba de hoy</p></article>
+<article class="pub"><img alt="Profesor de educación física de unos 50 años mostrándole un video en la tableta a una alumna" class="quem-img" height="507" loading="lazy" src="../assets/quem-prof.jpg" width="760"/>
+<h3>Eres entrenador personal o profesor de educación física</h3>
+<p>Tu alumno entrena a distancia y te manda un video. Quieres mostrarle en pantalla el ángulo de la rodilla y cómo se le va hacia adentro.</p>
+<p class="usa">Usa el medidor en la clase a distancia</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con los seis puntos de Confere Agachamento: grabar, pausar, marcar, medir, comparar y comprobar antes de comprar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del video a la medida en 4 pasos</h2>
+<p class="sub">Grabas el video y marcas los puntos. El cálculo tarda menos de un segundo.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Graba la sentadilla</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Deja el celular fijo a la altura de la cadera, a unos 2 o 3 metros. Graba 5 sentadillas de lado. Si quieres ver cómo se mueve la rodilla, graba otras 5 de frente.</p></div>
+<p class="porque"><span>Por qué</span> El espejo con IA tiene una cámara fija que te graba. El celular fijo cumple la misma función.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Pausa en el punto más bajo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Abre el video en el medidor. P. También puedes usar una foto.</p></div>
+<p class="porque"><span>Por qué</span> Con la imagen fija, puedes marcar los puntos con precisión.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Marca la cadera, la rodilla y el tobillo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Toca esos tres puntos en la imagen, en ese orden. El medidor traza una línea sobre el muslo y otra sobre la espinilla.</p></div>
+<p class="porque"><span>Por qué</span> El espejo encuentra esos puntos por su cuenta con IA. Aquí los ubicas a simple vista, así que no hace falta IA.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>El programa mide y muestra el resultado</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>De lado, muestra el ángulo de la rodilla y si llegaste al valor elegido (90 grados o el que prefieras). De frente, muestra cuánto se desvió la rodilla de la línea entre la cadera y el tobillo.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Si el profesional que te orienta no te indicó otra cosa, ajusta tu próximo entrenamiento: baja un poco más o mantén la rodilla alineada con el pie.</p></div>
+<p class="porque"><span>Por qué</span> Con tres puntos puedes calcular un ángulo. Es geometría básica, el mismo cálculo que usa el espejo para avisarte.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 partes</p>
+<h2>Dos medidas y una lista de verificación</h2>
+<p class="sub">Cada animación muestra una parte con un ejemplo dibujado. Los números son del ejemplo, no de una persona real.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan c-lado" data-cena="3" data-ms="1100"><div class="ctl"><span>De lado: el ángulo de la rodilla</span><button data-btn="" type="button">Pausar</button></div>
+<svg viewBox="50 10 220 205" role="img" aria-label="Figura de lado haciendo una sentadilla. El ángulo de la rodilla baja de 180 a 89 grados">
+<line x1="40" y1="205" x2="260" y2="205" class="chao"/>
+<g class="pose" data-at="0"><circle cx="150" cy="30" r="11" class="cab"/><polyline points="150,42 150,100 152,150 150,200" class="corpo"/><circle cx="152" cy="150" r="5" class="pt"/><text x="168" y="154" class="ang">180°</text></g>
+<g class="pose" data-at="1"><circle cx="160" cy="38" r="11" class="cab"/><polyline points="156,50 130,105 165,150 150,200" class="corpo"/><circle cx="165" cy="150" r="5" class="pt"/><text x="180" y="154" class="ang">125°</text></g>
+<g class="pose" data-at="2"><circle cx="124" cy="88" r="11" class="cab"/><polyline points="120,100 92,158 152,160 150,200" class="corpo"/><circle cx="152" cy="160" r="5" class="pt"/><text x="166" y="164" class="ang ok">89° ✓</text></g>
+</svg>
+<p class="leg" data-at="2">Meta de 90°, con un margen de 10°. Bajaste lo suficiente.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 1</p>
+<h3>De lado: ¿bajaste lo suficiente?</h3>
+<p class="bom">Mide el ángulo entre el muslo y la espinilla en el punto más bajo.</p>
+<p>De pie, con la pierna estirada, el ángulo es de unos 180 grados. Con el muslo paralelo al piso, es de unos 90. Esa es la meta del ejemplo del espejo: "dobla las rodillas hasta 90 grados". El margen es de 10 grados. Con una meta de 90, un ángulo de 95 todavía cuenta como "bajaste lo suficiente". Si tu profesional te indicó otra meta, cambia el número en el medidor.</p>
+<p class="analogia"><b>Como en el día a día:</b> las manecillas de un reloj. A las 3 en punto forman un ángulo de 90 grados. Tu muslo y tu espinilla forman el mismo ángulo.</p>
+<ul class="chips"><li>graba de lado</li><li>meta ajustable</li><li>margen de 10°</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-frente" data-cena="3" data-ms="1100"><div class="ctl"><span>De frente: la rodilla en línea</span><button data-btn="" type="button">Pausar</button></div>
+<svg viewBox="10 25 240 190" role="img" aria-label="Piernas vistas de frente. La rodilla izquierda se desvía hacia adentro y aparece la alerta">
+<line x1="40" y1="205" x2="260" y2="205" class="chao"/>
+<line x1="110" y1="40" x2="100" y2="195" class="guia"/>
+<polyline points="190,40 196,118 200,195" class="corpo fraco"/>
+<g class="pose" data-at="0"><polyline points="110,40 105,118 100,195" class="corpo"/><circle cx="105" cy="118" r="6" class="pt"/><text x="20" y="122" class="ang">0%</text></g>
+<g class="pose" data-at="1"><polyline points="110,40 114,118 100,195" class="corpo"/><circle cx="114" cy="118" r="6" class="pt"/><text x="20" y="122" class="ang">6%</text></g>
+<g class="pose" data-at="2"><polyline points="110,40 122,118 100,195" class="corpo alerta"/><circle cx="122" cy="118" r="6" class="pt alerta"/><text x="20" y="122" class="ang ruim">11% ⚠</text></g>
+</svg>
+<p class="leg" data-at="2">El desvío superó el 5% del largo de la pierna. Aparece la alerta de rodilla hacia adentro.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 2</p>
+<h3>De frente: ¿la rodilla se fue hacia adentro?</h3>
+<p class="bom">Mide cuánto se desvió la rodilla hacia adentro respecto de la línea entre la cadera y el tobillo.</p>
+<p>El medidor traza esa línea y mide la distancia de la rodilla a la línea como porcentaje del largo de la pierna. En una pierna de 100 centímetros, el 5% son 5 centímetros. Por encima del 5%, aparece la alerta. Si la rodilla se va hacia afuera, no aparece ninguna alerta. Indica qué pierna marcaste, la de la izquierda o la de la derecha de la imagen.</p>
+<p class="analogia"><b>Como en el día a día:</b> la plomada de un albañil. La línea recta te muestra enseguida qué ladrillo quedó fuera de lugar.</p>
+<ul class="chips"><li>graba de frente</li><li>una pierna a la vez</li><li>alerta por encima del 5%</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-lista" data-cena="4" data-ms="900"><div class="ctl"><span>Antes de pagar</span><button data-btn="" type="button">Pausar</button></div>
+<ul class="chk">
+<li data-at="1"><span class="cx">✓</span>¿Qué ejercicios corrige de verdad?</li>
+<li data-at="2"><span class="cx">✓</span>¿La imagen de la cámara se queda en el dispositivo o se envía a internet?</li>
+<li data-at="3"><span class="cx">✓</span>Dispositivo + mensualidad, sumados en 24 meses</li>
+<li data-at="4"><span class="cx">✓</span>¿Se vende con garantía en tu país?</li>
+</ul>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 3</p>
+<h3>La lista de verificación antes de comprar</h3>
+<p class="bom">Cinco bloques para evaluar un espejo o una app de entrenamiento con cámara antes de pagar.</p>
+<p>Revisa qué detecta de verdad, qué pasa con la cámara en casa, cuánto cuesta en total, cuánto espacio ocupa y qué no puede sustituir. La lista termina con la prueba de hoy, que puedes hacer sin comprar nada. Graba y usa el medidor para saber si de verdad necesitas un dispositivo que revise tus movimientos.</p>
+<p class="analogia"><b>Como en el día a día:</b> una prueba de manejo antes de comprar un auto. Manejas, revisas el costo mensual del seguro y solo entonces firmas.</p>
+<ul class="chips"><li>5 bloques</li><li>costo en 12 y 24 meses</li><li>privacidad de la cámara</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>De lado</th><th>De frente</th><th>Lista de verificación</th></tr></thead>
+<tbody>
+<tr><th>Responde</th><td>¿bajé lo suficiente?</td><td>¿la rodilla se fue hacia adentro?</td><td>¿vale la pena pagar por el dispositivo?</td></tr>
+<tr><th>Cómo grabar</th><td>celular de lado, a la altura de la cadera</td><td>celular de frente, con las piernas completas en el cuadro</td><td>no hace falta grabar</td></tr>
+<tr><th>El resultado</th><td>el ángulo de la rodilla y "bajaste lo suficiente" o "faltó bajar más"</td><td>el desvío en % y "en línea" o "alerta"</td><td>tu lista completada, con el costo total</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Dos preguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit">1¿El espejo con IA vale lo que cuesta?</h3>
+<p class="sub">Depende de cuánto lo uses. Cumple lo que promete, pero cuesta lo mismo que un aparato grande y las clases se pagan cada mes.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué hace</h3>
+<p>Apagado, es un espejo alto con un marco delgado. Encendido, se convierte en una pantalla. El instructor aparece junto a tu reflejo y la cámara cuenta las repeticiones y te avisa si debes corregir la postura. También funciona con ejercicios en el piso, como la plancha y la elevación de cadera. En 2021 ya había más de 2 mil clases, desde yoga hasta baile.</p>
+<p class="medido">La idea convenció a los inversionistas. En abril de 2021 recaudaron US$ 300 millones.</p>
+</div>
+<div class="bloco">
+<h3>Cuánto cuesta</h3>
+<p>El primer modelo salió en China por 8.200 yuanes (unos R$ 6 mil al cambio) e incluía un año de clases. Llegó a Estados Unidos en 2022 por US$ 1.495, más el pago mensual.</p>
+<p class="mut">No encontramos venta oficial en Brasil. Antes de pagar por un aparato parecido, repasa la lista de verificación.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la caminadora que acaba de perchero. El aparato solo vale la pena si lo usas. La prueba de hoy con el celular te ayuda a ver si de verdad lo necesitas.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2¿Una regla reemplaza a un entrenador personal?</h3>
+<p class="sub">No. El medidor y el espejo te dan recordatorios durante el entrenamiento. La evaluación de tu cuerpo le corresponde a un profesional de educación física o de salud.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué detecta la regla</h3>
+<ul class="lista sim">
+<li><div><strong>La profundidad de la sentadilla</strong><span>el ángulo de la rodilla en el punto más bajo.</span></div></li>
+<li><div><strong>Si la rodilla se va hacia adentro</strong><span>vista de frente, en relación con la línea que une la cadera y el tobillo.</span></div></li>
+<li><div><strong>El cambio de un entrenamiento a otro</strong><span>grábate hoy y dentro de un mes. Luego compara los números.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué queda fuera de la medición</h3>
+<ul class="lista">
+<li><div><strong>Dolor, lesiones y antecedentes</strong><span>la regla no sabe si te operaron la rodilla.</span></div></li>
+<li><div><strong>Espalda, pies, respiración y carga</strong><span>la regla solo mide el ángulo de la rodilla.</span></div></li>
+<li><div><strong>Errores al marcar los puntos</strong><span>si marcas un punto lejos de la articulación, la medida sale mal.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la báscula de cocina. Mide bien el peso, pero quien prepara tu plan de alimentación es el nutricionista.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de usarlo</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub"><strong>¿Solo quieres probarlo ahora?</strong> Abre el <a href="https://inematds.github.io/confere-agachamento/kit/medidor.html" target="_blank" rel="noopener">medidor en línea</a>.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un celular que grabe video.</strong><span>Y algo para mantenerlo fijo, como una silla o una pila de libros.</span></div></li>
+<li><div><strong>Un navegador.</strong><span>Chrome, Edge, Firefox o Safari, en la computadora o en el mismo celular. Se probó el 15 de diciembre de 2026 en Chrome para computadora (Linux) y en un celular simulado en la computadora (controles táctiles y pantallas de 390 y 412 px). Falta probarlo en un celular real.</span></div></li>
+<li><div><strong>Unos 2 o 3 metros de espacio.</strong><span>El cuerpo debe verse completo en el video, desde los pies hasta la cadera.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Dar un diagnóstico.</strong><span>Sirve para medir. Si tienes dolor o una lesión, consulta a un profesional.</span></div></li>
+<li><div><strong>Encontrar los puntos por sí solo.</strong><span>No usa IA. Marcas la cadera, la rodilla y el tobillo.</span></div></li>
+<li><div><strong>Contar repeticiones o darte avisos durante el entrenamiento.</strong><span>Para eso tienes el espejo. Aquí revisas el video después.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Empieza hoy a grabar y medir</h2>
+<ol class="tres">
+<li><p>Coloca el celular a un lado, a la altura de la cadera, y graba 5 sentadillas.</p></li>
+<li><p>Abre el medidor, pausa el video en el punto más bajo y marca la cadera, la rodilla y el tobillo.</p></li>
+<li><p>Repite la grabación de frente. ¿Quieres que la IA te ayude con esto o a evaluar un equipo? Pega la instrucción de abajo en Claude Code o Codex.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/confere-agachamento (el README, kit/medidor.html, kit/angulos.js y kit/checklist-espelho-ou-app.md). Explícame con palabras sencillas qué mide el medidor y qué no mide. Espera a que te dé permiso para instalar o cambiar algo. Cuando te dé permiso, descarga el kit en una carpeta mía, ejecuta las pruebas, muéstrame que pasaron y abre el medidor en mi navegador. Luego guíame para grabar mi sentadilla de lado y de frente, y leamos juntos el resultado. Si estoy pensando en comprar un espejo o una app de entrenamiento con cámara, repasa conmigo la lista de verificación, punto por punto, y calcula el costo total a 12 y 24 meses. Recuerda que esto no sustituye a un profesional de educación física o de la salud.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Quieres usarlo sin instalar nada?</h3><p class="mut">Abre el <a href="https://inematds.github.io/confere-agachamento/kit/medidor.html" target="_blank" rel="noopener">medidor en línea</a> (en portugués). El cálculo se hace en tu navegador, sin enviar el video. Verificado el 15 de diciembre de 2026.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">El kit es una página que se abre directamente en el navegador. El repositorio está en <a href="https://github.com/inematds/confere-agachamento" target="_blank" rel="noopener">github.com/inematds/confere-agachamento</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/confere-agachamento/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/confere-agachamento/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video"><div class="wrap">
+<p class="kicker">Video</p>
+<h2>El espejo que se convierte en tu entrenador, en un video corto</h2>
+<div class="video916">
+<iframe src="https://www.youtube-nocookie.com/embed/PeuMRwf9BhI" title="El espejo que se convierte en tu entrenador y corrige tu postura en casa" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="sub" style="font-size:.93rem"><a href="https://youtube.com/shorts/PeuMRwf9BhI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Verificado con pruebas y cifras de la empresa</h2>
+<div class="numeros">
+<div class="numero"><b>15 de 15</b><span>pruebas automáticas del cálculo superadas el 15 de diciembre de 2026: pierna estirada (180°), muslo paralelo al piso (90°), media sentadilla (135°), objetivo personalizado, rodilla alineada, rodilla hacia adentro en ambas piernas, rodilla hacia afuera, pies separados y datos incorrectos.</span></div>
+<div class="numero"><b>90°</b><span>es el objetivo que indica el espejo en el ejemplo: «Dobla las rodillas hasta 90 grados». En el medidor puedes ajustar ese objetivo.</span></div>
+<div class="numero"><b>5%</b><span>de la longitud de la pierna es el límite para activar la alerta de rodilla hacia adentro. Si la rodilla se mueve hacia afuera, no se activa ninguna alerta.</span></div>
+<div class="numero"><b>US$ 300 millones</b><span>es lo que Fiture, la empresa del espejo, recaudó de inversionistas en abril de 2021, después de una ronda liderada por Tencent en 2020.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Pruebas: se ejecutó el archivo kit/teste.cjs del kit el 15 de diciembre de 2026. Inversión: ronda anunciada por Fiture en abril de 2021.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Abre el medidor, elige el video y toca tres puntos. La instrucción para la IA es solo para quienes quieren ayuda o quieren descargar el kit.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>No. El kit es gratis y abierto. Si usas la IA para que te ayude, funciona con tu suscripción a Claude o Codex.</p></details>
+<details><summary>¿Mi video se sube a internet?</summary><p>No. El navegador abre el archivo y hace el cálculo en tu pantalla. La página solo descarga las fuentes de Google para que el texto se vea bien.</p></details>
+<details><summary>¿Funciona en el celular?</summary><p>Debería funcionar en el navegador del celular. Solo tienes que tocar la imagen. El 15 de diciembre de 2026 lo probamos en Chrome en la computadora y también simulamos un celular con controles táctiles y pantallas de 390 y 412 px. Aún falta probarlo en un celular real. Si algo se traba, usa la computadora.</p></details>
+<details><summary>¿Por qué 90 grados?</summary><p>A 90 grados, el muslo queda paralelo al piso. En el ejemplo, el espejo te avisa cuando llegas a ese ángulo. Si el profesional que te asesora te indicó otro ángulo, cambia el número en el medidor.</p></details>
+<details><summary>¿Se puede comprar el espejo de Fiture en Brasil?</summary><p>No encontramos venta oficial en Brasil. Si encuentras una oferta, revisa si tiene garantía y soporte en el país antes de pagar. Eso está en la lista de verificación.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Ya viste cómo queda tu rodilla en el punto más bajo de la sentadilla?</h2>
+<p>Grábate hoy y mide con tu celular. El kit Confere Agachamento es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/confere-agachamento/blob/main/kit/checklist-espelho-ou-app.md" target="_blank" rel="noopener">Lista de verificación</a><a href="https://github.com/inematds/confere-agachamento/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a><a href="https://github.com/inematds/confere-agachamento" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>confere-agachamento · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/confere-agachamento" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='confere-agachamento-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
