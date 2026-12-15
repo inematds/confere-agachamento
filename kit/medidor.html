@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medidor de agachamento · confere-agachamento · INEMA.CLUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c0c10;--bg2:#14141b;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;--amb:#FACC15;--ok:#7CE0C6;--bad:#F0918A;--sky:#38bdf8}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif}
+  header,main,footer{max-width:1100px;margin:0 auto;padding:16px}
+  header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  header b{font-family:Sora,sans-serif;color:var(--amb)}
+  header a{color:var(--sky);text-decoration:none;font-family:Sora,sans-serif;font-weight:700}
+  h1{font-family:Sora,sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;margin:.4em 0 .2em}
+  .lead{color:var(--mut);max-width:70ch;margin:0 0 1em}
+  .grid{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{font-family:Sora,sans-serif;font-size:1rem;margin:0 0 .5em;text-transform:uppercase;letter-spacing:.08em;color:var(--amb)}
+  label{display:block;margin:.6em 0 .2em;font-weight:600}
+  select,input[type=number]{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit}
+  input[type=file]{width:100%;color:var(--mut)}
+  .btn{display:inline-block;margin:.5em .4em 0 0;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:600 .95rem Sora,sans-serif;cursor:pointer;min-height:40px}
+  .btn.pri{background:var(--amb);color:#1a1206;border-color:var(--amb)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  video,canvas{display:block;width:100%;height:auto;border-radius:12px;background:#000}
+  canvas{cursor:crosshair;margin-top:12px}
+  .passo{color:var(--mut);font-size:.95rem;margin:.4em 0}
+  .prox{font-family:Sora,sans-serif;font-weight:800;color:var(--amb)}
+  #res{margin-top:12px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:1.05rem;min-height:3em}
+  #res.ok{border-color:var(--ok)} #res.alerta{border-color:var(--bad)}
+  #res .tag{font:800 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.2em}
+  #res.ok .tag{color:var(--ok)} #res.alerta .tag{color:var(--bad)}
+  .aviso{font-size:.9rem;color:var(--mut);border-left:3px solid var(--amb);padding-left:10px;margin-top:1em}
+  footer{color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);margin-top:24px}
+  footer a{color:var(--sky)}
+</style>
+</head>
+<body>
+<header><b>🪞 confere-agachamento</b><span>|</span><a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span style="margin-left:auto"><a href="../guia/" style="color:var(--mut);font-weight:600">Guia</a></span></header>
+<main>
+  <h1>Medidor de agachamento</h1>
+  <p class="lead">Carregue um vídeo ou foto do seu agachamento, pare no ponto mais baixo e marque três pontos: quadril, joelho e tornozelo. A página faz a conta que o espelho com IA faz. O arquivo não sai do seu computador.</p>
+  <div class="grid">
+    <div class="card">
+      <h2>1. Ajuste</h2>
+      <label for="arq">Vídeo ou foto do treino</label>
+      <input id="arq" type="file" accept="video/*,image/*">
+      <label for="modo">De onde você filmou?</label>
+      <select id="modo">
+        <option value="lado">De lado: o agachamento desceu o bastante?</option>
+        <option value="frente">De frente: o joelho entrou para dentro?</option>
+      </select>
+      <div id="boxAlvo">
+        <label for="alvo">Ângulo-alvo do joelho (graus)</label>
+        <input id="alvo" type="number" min="60" max="170" value="90">
+        <p class="passo">90° = coxa paralela ao chão. Se o seu profissional indicou outro alvo, use o dele.</p>
+      </div>
+      <div id="boxPerna" hidden>
+        <label for="perna">Qual perna você vai marcar?</label>
+        <select id="perna">
+          <option value="esquerda">A que aparece à esquerda na imagem</option>
+          <option value="direita">A que aparece à direita na imagem</option>
+        </select>
+      </div>
+      <h2 style="margin-top:1.2em">2. Marque</h2>
+      <p class="passo">Próximo ponto: <span id="prox" class="prox">carregue um arquivo</span></p>
+      <button class="btn" id="desfaz" disabled>Desfazer ponto</button>
+      <button class="btn" id="limpa" disabled>Limpar</button>
+      <div id="res" aria-live="polite"><span class="tag">Resultado</span>Marque os 3 pontos para ver.</div>
+      <p class="aviso">Isto é uma régua, não um diagnóstico. Dor, lesão ou dúvida: procure um profissional de educação física ou de saúde.</p>
+    </div>
+    <div class="card">
+      <h2>Seu vídeo</h2>
+      <video id="vid" controls playsinline hidden></video>
+      <button class="btn pri" id="congela" hidden>Usar este quadro</button>
+      <p class="passo" id="dicaVid" hidden>Pause no ponto mais baixo do agachamento e clique em "Usar este quadro".</p>
+      <canvas id="tela" width="640" height="360" aria-label="Quadro para marcar os pontos"></canvas>
+    </div>
+  </div>
+</main>
+<footer>Kit aberto e grátis do <a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> · <a href="https://github.com/inematds/confere-agachamento" target="_blank" rel="noopener">github.com/inematds/confere-agachamento</a></footer>
+<script src="angulos.js"></script>
+<script>
+(function(){
+  var NOMES=['quadril','joelho','tornozelo'];
+  var $=function(id){return document.getElementById(id)};
+  var vid=$('vid'),tela=$('tela'),ctx=tela.getContext('2d'),quadro=null,pts=[],url=null;
+  function desenhaVazio(){ctx.fillStyle='#14141b';ctx.fillRect(0,0,tela.width,tela.height);ctx.fillStyle='#9a9aa6';ctx.font='20px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('O quadro aparece aqui',tela.width/2,tela.height/2)}
+  desenhaVazio();
+  function modo(){return $('modo').value}
+  $('modo').onchange=function(){$('boxAlvo').hidden=modo()!=='lado';$('boxPerna').hidden=modo()!=='frente';calcula();desenha()};
+  $('alvo').oninput=calcula;$('perna').onchange=calcula;
+  $('arq').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);pts=[];
+    if(f.type.indexOf('video')===0){vid.src=url;vid.hidden=false;$('congela').hidden=false;$('dicaVid').hidden=false;quadro=null;desenhaVazio();atualiza()}
+    else{vid.hidden=true;$('congela').hidden=true;$('dicaVid').hidden=true;var img=new Image();img.onload=function(){usa(img,img.naturalWidth,img.naturalHeight)};img.src=url}
+  };
+  $('congela').onclick=function(){if(!vid.videoWidth)return;usa(vid,vid.videoWidth,vid.videoHeight)};
+  function usa(fonte,w,h){
+    var esc=Math.min(1,1600/Math.max(w,h));tela.width=Math.round(w*esc);tela.height=Math.round(h*esc);
+    var c=document.createElement('canvas');c.width=tela.width;c.height=tela.height;c.getContext('2d').drawImage(fonte,0,0,c.width,c.height);
+    quadro=c;pts=[];desenha();atualiza();
+  }
+  tela.onclick=function(e){
+    if(!quadro||pts.length>=3)return;
+    var r=tela.getBoundingClientRect();
+    pts.push({x:(e.clientX-r.left)*tela.width/r.width,y:(e.clientY-r.top)*tela.height/r.height});
+    desenha();atualiza();
+  };
+  $('desfaz').onclick=function(){pts.pop();desenha();atualiza()};
+  $('limpa').onclick=function(){pts=[];desenha();atualiza()};
+  function atualiza(){
+    $('prox').textContent=!quadro?(vid.hidden?'carregue um arquivo':'escolha o quadro'):(pts.length<3?NOMES[pts.length]:'pronto');
+    $('desfaz').disabled=!pts.length;$('limpa').disabled=!pts.length;calcula();
+  }
+  function desenha(){
+    if(!quadro){desenhaVazio();return}
+    ctx.drawImage(quadro,0,0);var s=Math.max(tela.width,tela.height)/640;
+    if(modo()==='frente'&&pts.length===3){ctx.setLineDash([8*s,6*s]);ctx.strokeStyle='#38bdf8';ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);ctx.lineTo(pts[2].x,pts[2].y);ctx.stroke();ctx.setLineDash([])}
+    ctx.strokeStyle='#FACC15';ctx.lineWidth=4*s;ctx.beginPath();
+    pts.forEach(function(p,i){i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke();
+    pts.forEach(function(p,i){ctx.fillStyle='#FACC15';ctx.beginPath();ctx.arc(p.x,p.y,8*s,0,7);ctx.fill();ctx.fillStyle='#0c0c10';ctx.lineWidth=3*s;ctx.font='bold '+Math.round(16*s)+'px Inter,sans-serif';ctx.textAlign='left';ctx.strokeStyle='#0c0c10';ctx.strokeText(NOMES[i],p.x+12*s,p.y-10*s);ctx.fillStyle='#fff';ctx.fillText(NOMES[i],p.x+12*s,p.y-10*s);ctx.strokeStyle='#FACC15';ctx.lineWidth=4*s});
+  }
+  function mostra(cls,tag,txt){var r=$('res');r.className=cls;r.innerHTML='';var t=document.createElement('span');t.className='tag';t.textContent=tag;r.appendChild(t);r.appendChild(document.createTextNode(txt))}
+  function calcula(){
+    if(pts.length<3){mostra('','Resultado','Marque os 3 pontos para ver.');return}
+    try{
+      if(modo()==='lado'){
+        var alvo=+$('alvo').value||90,a=Angulos.anguloJoelho(pts[0],pts[1],pts[2]),r=Angulos.avaliaProfundidade(a,alvo,10);
+        mostra(r.chegou?'ok':'alerta',r.chegou?'Chegou':'Faltou descer',r.mensagem);
+      }else{
+        var d=Angulos.desvioJoelho(pts[0],pts[1],pts[2],$('perna').value,5);
+        mostra(d.entrou?'alerta':'ok',d.entrou?'Joelho para dentro':'Joelho na linha',d.mensagem);
+      }
+    }catch(err){mostra('alerta','Refaça',err.message)}
+  }
+})();
+</script>
+</body>
+</html>
