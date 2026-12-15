@@ -41,64 +41,72 @@
 </style>
 </head>
 <body>
-<header><b>🪞 confere-agachamento</b><span>|</span><a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span style="margin-left:auto"><a href="../guia/" style="color:var(--mut);font-weight:600">Guia</a></span></header>
+<header><b>🪞 confere-agachamento</b><span>|</span><a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span class="langs" style="margin-left:auto;display:flex;gap:12px"><a href="?lang=pt" data-l="pt">PT</a><a href="?lang=en" data-l="en">EN</a><a href="?lang=es" data-l="es">ES</a><a id="lnkGuia" href="../guia/" style="color:var(--mut);font-weight:600" data-t="guia">Guia</a></span></header>
 <main>
-  <h1>Medidor de agachamento</h1>
-  <p class="lead">Carregue um vídeo ou foto do seu agachamento, pare no ponto mais baixo e marque três pontos: quadril, joelho e tornozelo. A página faz a conta que o espelho com IA faz. O arquivo não sai do seu computador.</p>
+  <h1 data-t="title">Medidor de agachamento</h1>
+  <p class="lead" data-t="lead"></p>
   <div class="grid">
     <div class="card">
-      <h2>1. Ajuste</h2>
-      <label for="arq">Vídeo ou foto do treino</label>
+      <h2 data-t="ajuste"></h2>
+      <label for="arq" data-t="arq"></label>
       <input id="arq" type="file" accept="video/*,image/*">
-      <label for="modo">De onde você filmou?</label>
+      <label for="modo" data-t="modo"></label>
       <select id="modo">
-        <option value="lado">De lado: o agachamento desceu o bastante?</option>
-        <option value="frente">De frente: o joelho entrou para dentro?</option>
+        <option value="lado" data-t="lado"></option>
+        <option value="frente" data-t="frente"></option>
       </select>
       <div id="boxAlvo">
-        <label for="alvo">Ângulo-alvo do joelho (graus)</label>
+        <label for="alvo" data-t="alvo"></label>
         <input id="alvo" type="number" min="60" max="170" value="90">
-        <p class="passo">90° = coxa paralela ao chão. Se o seu profissional indicou outro alvo, use o dele.</p>
+        <p class="passo" data-t="alvoDica"></p>
       </div>
       <div id="boxPerna" hidden>
-        <label for="perna">Qual perna você vai marcar?</label>
+        <label for="perna" data-t="perna"></label>
         <select id="perna">
-          <option value="esquerda">A que aparece à esquerda na imagem</option>
-          <option value="direita">A que aparece à direita na imagem</option>
+          <option value="esquerda" data-t="pernaEsq"></option>
+          <option value="direita" data-t="pernaDir"></option>
         </select>
       </div>
-      <h2 style="margin-top:1.2em">2. Marque</h2>
-      <p class="passo">Próximo ponto: <span id="prox" class="prox">carregue um arquivo</span></p>
-      <button class="btn" id="desfaz" disabled>Desfazer ponto</button>
-      <button class="btn" id="limpa" disabled>Limpar</button>
-      <div id="res" aria-live="polite"><span class="tag">Resultado</span>Marque os 3 pontos para ver.</div>
-      <p class="aviso">Isto é uma régua, não um diagnóstico. Dor, lesão ou dúvida: procure um profissional de educação física ou de saúde.</p>
+      <h2 style="margin-top:1.2em" data-t="marque"></h2>
+      <p class="passo"><span data-t="prox"></span> <span id="prox" class="prox"></span></p>
+      <button class="btn" id="desfaz" disabled data-t="desfaz"></button>
+      <button class="btn" id="limpa" disabled data-t="limpa"></button>
+      <div id="res" aria-live="polite"></div>
+      <p class="aviso" data-t="aviso"></p>
     </div>
     <div class="card">
-      <h2>Seu vídeo</h2>
+      <h2 data-t="seuVideo"></h2>
       <video id="vid" controls playsinline hidden></video>
-      <button class="btn pri" id="congela" hidden>Usar este quadro</button>
-      <p class="passo" id="dicaVid" hidden>Pause no ponto mais baixo do agachamento e clique em "Usar este quadro".</p>
-      <canvas id="tela" width="640" height="360" aria-label="Quadro para marcar os pontos"></canvas>
+      <button class="btn pri" id="congela" hidden data-t="congela"></button>
+      <p class="passo" id="dicaVid" hidden data-t="dicaVid"></p>
+      <canvas id="tela" width="640" height="360"></canvas>
     </div>
   </div>
 </main>
-<footer>Kit aberto e grátis do <a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> · <a href="https://github.com/inematds/confere-agachamento" target="_blank" rel="noopener">github.com/inematds/confere-agachamento</a></footer>
+<footer><span data-t="rodape"></span> <a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a> · <a href="https://github.com/inematds/confere-agachamento" target="_blank" rel="noopener">github.com/inematds/confere-agachamento</a></footer>
 <script src="angulos.js"></script>
 <script>
 (function(){
-  var NOMES=['quadril','joelho','tornozelo'];
+  var I18N={"pt": {"title": "Medidor de agachamento", "guia": "Guia", "lead": "Carregue um vídeo ou foto do seu agachamento, pare no ponto mais baixo e marque três pontos: quadril, joelho e tornozelo. A página faz a conta que o espelho com IA faz. O arquivo não sai do seu computador.", "ajuste": "1. Ajuste", "arq": "Vídeo ou foto do treino", "modo": "De onde você filmou?", "lado": "De lado: o agachamento desceu o bastante?", "frente": "De frente: o joelho entrou para dentro?", "alvo": "Ângulo-alvo do joelho (graus)", "alvoDica": "90° = coxa paralela ao chão. Folga de 10°: com alvo de 90, um joelho a 95 ainda conta como \"chegou\". Se o seu profissional indicou outro alvo, use o dele.", "perna": "Qual perna você vai marcar?", "pernaEsq": "A que aparece à esquerda na imagem", "pernaDir": "A que aparece à direita na imagem", "marque": "2. Marque", "prox": "Próximo ponto:", "desfaz": "Desfazer ponto", "limpa": "Limpar", "resultado": "Resultado", "marque3": "Marque os 3 pontos para ver.", "aviso": "Isto é uma régua, não um diagnóstico. Dor, lesão ou dúvida: procure um profissional de educação física ou de saúde.", "seuVideo": "Seu vídeo", "congela": "Usar este quadro", "dicaVid": "Pause no ponto mais baixo do agachamento e toque em \"Usar este quadro\".", "telaAria": "Quadro para marcar os pontos", "vazio": "O quadro aparece aqui", "rodape": "Kit aberto e grátis do", "pt0": "quadril", "pt1": "joelho", "pt2": "tornozelo", "carregue": "carregue um arquivo", "escolha": "escolha o quadro", "pronto": "pronto", "chegou": "Chegou", "faltou": "Faltou descer", "msgChegou": "Joelho a {a}° (alvo {alvo}°).", "msgFaltou": "Joelho a {a}°, uns {f}° acima do alvo de {alvo}°.", "dentro": "Joelho para dentro", "linha": "Joelho na linha", "msgDentro": "O joelho entrou {d}% do comprimento da perna (limite {lim}%).", "msgLinha": "Desvio de {d}% (limite {lim}%).", "refaca": "Refaça", "msgErro": "Marque quadril, joelho e tornozelo em lugares diferentes."}, "en": {"title": "Squat checker", "guia": "Guide", "lead": "Load a video or photo of your squat, pause at the lowest point, and mark three points: hip, knee, and ankle. This page does the same calculation as the AI mirror. The file stays on your computer.", "ajuste": "1. Set up", "arq": "Workout video or photo", "modo": "Where did you film from?", "lado": "Side view: Did you squat deep enough?", "frente": "Front view: Did your knee move inward?", "alvo": "Target knee angle (degrees)", "alvoDica": "90° = thigh parallel to the floor. There’s a 10° margin: with a target of 90°, a knee angle of 95° still counts as \"target reached\". If your trainer or healthcare professional gave you a different target, use theirs.", "perna": "Which leg will you mark?", "pernaEsq": "The leg on the left side of the image", "pernaDir": "The leg on the right side of the image", "marque": "2. Mark the points", "prox": "Next point:", "desfaz": "Undo last point", "limpa": "Clear", "resultado": "Result", "marque3": "Mark all 3 points to see your result.", "aviso": "This tool is for measurement only. If you have pain, an injury, or questions, talk to a qualified fitness or healthcare professional.", "seuVideo": "Your video", "congela": "Use this frame", "dicaVid": "Pause at the lowest point of the squat and tap \"Use this frame\".", "telaAria": "Frame for marking the points", "vazio": "The frame will appear here", "rodape": "Free and open toolkit from", "pt0": "hip", "pt1": "knee", "pt2": "ankle", "carregue": "load a file", "escolha": "choose a frame", "pronto": "ready", "chegou": "Target reached", "faltou": "Squat too shallow", "msgChegou": "Knee angle: {a}° (target: {alvo}°).", "msgFaltou": "Knee angle: {a}°, about {f}° above the {alvo}° target.", "dentro": "Knee moved inward", "linha": "Knee stayed aligned", "msgDentro": "Your knee moved inward by {d}% of your leg length (limit: {lim}%).", "msgLinha": "Deviation: {d}% (limit: {lim}%).", "refaca": "Try again", "msgErro": "Mark the hip, knee, and ankle at separate points."}, "es": {"title": "Medidor de sentadilla", "guia": "Guía", "lead": "Carga un video o una foto de tu sentadilla, detente en el punto más bajo y marca tres puntos: cadera, rodilla y tobillo. La página hace el mismo cálculo que el espejo con IA. El archivo se queda en tu computadora.", "ajuste": "1. Configura", "arq": "Video o foto del entrenamiento", "modo": "¿Desde dónde grabaste?", "lado": "De lado: ¿bajaste lo suficiente en la sentadilla?", "frente": "De frente: ¿tu rodilla se movió hacia adentro?", "alvo": "Ángulo objetivo de la rodilla (grados)", "alvoDica": "90° = muslo paralelo al piso. Hay un margen de 10°: con un objetivo de 90°, un ángulo de 95° todavía cuenta como \"objetivo alcanzado\". Si tu entrenador o profesional de la salud te indicó otro objetivo, usa el que te recomendó.", "perna": "¿Qué pierna vas a marcar?", "pernaEsq": "La que aparece a la izquierda de la imagen", "pernaDir": "La que aparece a la derecha de la imagen", "marque": "2. Marca los puntos", "prox": "Siguiente punto:", "desfaz": "Deshacer el último punto", "limpa": "Borrar", "resultado": "Resultado", "marque3": "Marca los 3 puntos para ver tu resultado.", "aviso": "Esta herramienta solo sirve para medir. Si tienes dolor, una lesión o dudas, consulta a un profesional de la actividad física o de la salud.", "seuVideo": "Tu video", "congela": "Usar este cuadro", "dicaVid": "Pausa el video en el punto más bajo de la sentadilla y toca \"Usar este cuadro\".", "telaAria": "Cuadro para marcar los puntos", "vazio": "El cuadro aparecerá aquí", "rodape": "Kit abierto y gratuito de", "pt0": "cadera", "pt1": "rodilla", "pt2": "tobillo", "carregue": "carga un archivo", "escolha": "elige un cuadro", "pronto": "listo", "chegou": "Objetivo alcanzado", "faltou": "Faltó bajar más", "msgChegou": "Ángulo de la rodilla: {a}° (objetivo: {alvo}°).", "msgFaltou": "Ángulo de la rodilla: {a}°, unos {f}° por encima del objetivo de {alvo}°.", "dentro": "Rodilla hacia adentro", "linha": "Rodilla alineada", "msgDentro": "La rodilla se movió hacia adentro el equivalente al {d}% de la longitud de tu pierna (límite: {lim}%).", "msgLinha": "Desviación del {d}% (límite: {lim}%).", "refaca": "Intenta de nuevo", "msgErro": "Marca la cadera, la rodilla y el tobillo en puntos distintos."}};
+  var q=(location.search.match(/[?&]lang=(pt|en|es)/)||[])[1]||'pt',T=I18N[q];
+  document.documentElement.lang=q==='pt'?'pt-BR':q;document.title=T.title+' · confere-agachamento · INEMA.CLUB';
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T[e.getAttribute('data-t')]});
+  [].forEach.call(document.querySelectorAll('[data-l]'),function(e){if(e.getAttribute('data-l')===q){e.style.color='#FACC15'}});
+  document.getElementById('lnkGuia').href=q==='pt'?'../guia/':'../guia/'+q+'/';
+  function f(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+  var NOMES=[T.pt0,T.pt1,T.pt2];
   var $=function(id){return document.getElementById(id)};
   var vid=$('vid'),tela=$('tela'),ctx=tela.getContext('2d'),quadro=null,pts=[],url=null;
-  function desenhaVazio(){ctx.fillStyle='#14141b';ctx.fillRect(0,0,tela.width,tela.height);ctx.fillStyle='#9a9aa6';ctx.font='20px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('O quadro aparece aqui',tela.width/2,tela.height/2)}
+  tela.setAttribute('aria-label',T.telaAria);
+  function desenhaVazio(){ctx.fillStyle='#14141b';ctx.fillRect(0,0,tela.width,tela.height);ctx.fillStyle='#9a9aa6';ctx.font='20px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(T.vazio,tela.width/2,tela.height/2)}
   desenhaVazio();
   function modo(){return $('modo').value}
   $('modo').onchange=function(){$('boxAlvo').hidden=modo()!=='lado';$('boxPerna').hidden=modo()!=='frente';calcula();desenha()};
   $('alvo').oninput=calcula;$('perna').onchange=calcula;
   $('arq').onchange=function(e){
-    var f=e.target.files[0];if(!f)return;
-    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);pts=[];
-    if(f.type.indexOf('video')===0){vid.src=url;vid.hidden=false;$('congela').hidden=false;$('dicaVid').hidden=false;quadro=null;desenhaVazio();atualiza()}
+    var fl=e.target.files[0];if(!fl)return;
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(fl);pts=[];
+    if(fl.type.indexOf('video')===0){vid.src=url;vid.hidden=false;$('congela').hidden=false;$('dicaVid').hidden=false;quadro=null;desenhaVazio();atualiza()}
     else{vid.hidden=true;$('congela').hidden=true;$('dicaVid').hidden=true;var img=new Image();img.onload=function(){usa(img,img.naturalWidth,img.naturalHeight)};img.src=url}
   };
   $('congela').onclick=function(){if(!vid.videoWidth)return;usa(vid,vid.videoWidth,vid.videoHeight)};
@@ -116,7 +124,7 @@
   $('desfaz').onclick=function(){pts.pop();desenha();atualiza()};
   $('limpa').onclick=function(){pts=[];desenha();atualiza()};
   function atualiza(){
-    $('prox').textContent=!quadro?(vid.hidden?'carregue um arquivo':'escolha o quadro'):(pts.length<3?NOMES[pts.length]:'pronto');
+    $('prox').textContent=!quadro?(vid.hidden?T.carregue:T.escolha):(pts.length<3?NOMES[pts.length]:T.pronto);
     $('desfaz').disabled=!pts.length;$('limpa').disabled=!pts.length;calcula();
   }
   function desenha(){
@@ -125,21 +133,22 @@
     if(modo()==='frente'&&pts.length===3){ctx.setLineDash([8*s,6*s]);ctx.strokeStyle='#38bdf8';ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);ctx.lineTo(pts[2].x,pts[2].y);ctx.stroke();ctx.setLineDash([])}
     ctx.strokeStyle='#FACC15';ctx.lineWidth=4*s;ctx.beginPath();
     pts.forEach(function(p,i){i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke();
-    pts.forEach(function(p,i){ctx.fillStyle='#FACC15';ctx.beginPath();ctx.arc(p.x,p.y,8*s,0,7);ctx.fill();ctx.fillStyle='#0c0c10';ctx.lineWidth=3*s;ctx.font='bold '+Math.round(16*s)+'px Inter,sans-serif';ctx.textAlign='left';ctx.strokeStyle='#0c0c10';ctx.strokeText(NOMES[i],p.x+12*s,p.y-10*s);ctx.fillStyle='#fff';ctx.fillText(NOMES[i],p.x+12*s,p.y-10*s);ctx.strokeStyle='#FACC15';ctx.lineWidth=4*s});
+    pts.forEach(function(p,i){ctx.fillStyle='#FACC15';ctx.beginPath();ctx.arc(p.x,p.y,8*s,0,7);ctx.fill();ctx.lineWidth=3*s;ctx.font='bold '+Math.round(16*s)+'px Inter,sans-serif';ctx.textAlign='left';ctx.strokeStyle='#0c0c10';ctx.strokeText(NOMES[i],p.x+12*s,p.y-10*s);ctx.fillStyle='#fff';ctx.fillText(NOMES[i],p.x+12*s,p.y-10*s)});
   }
   function mostra(cls,tag,txt){var r=$('res');r.className=cls;r.innerHTML='';var t=document.createElement('span');t.className='tag';t.textContent=tag;r.appendChild(t);r.appendChild(document.createTextNode(txt))}
   function calcula(){
-    if(pts.length<3){mostra('','Resultado','Marque os 3 pontos para ver.');return}
+    if(pts.length<3){mostra('',T.resultado,T.marque3);return}
     try{
       if(modo()==='lado'){
         var alvo=+$('alvo').value||90,a=Angulos.anguloJoelho(pts[0],pts[1],pts[2]),r=Angulos.avaliaProfundidade(a,alvo,10);
-        mostra(r.chegou?'ok':'alerta',r.chegou?'Chegou':'Faltou descer',r.mensagem);
+        mostra(r.chegou?'ok':'alerta',r.chegou?T.chegou:T.faltou,f(r.chegou?T.msgChegou:T.msgFaltou,{a:r.angulo,alvo:alvo,f:r.falta}));
       }else{
         var d=Angulos.desvioJoelho(pts[0],pts[1],pts[2],$('perna').value,5);
-        mostra(d.entrou?'alerta':'ok',d.entrou?'Joelho para dentro':'Joelho na linha',d.mensagem);
+        mostra(d.entrou?'alerta':'ok',d.entrou?T.dentro:T.linha,f(d.entrou?T.msgDentro:T.msgLinha,{d:d.desvio,lim:5}));
       }
-    }catch(err){mostra('alerta','Refaça',err.message)}
+    }catch(err){mostra('alerta',T.refaca,T.msgErro)}
   }
+  atualiza();
 })();
 </script>
 </body>

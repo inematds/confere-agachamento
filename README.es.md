@@ -18,17 +18,17 @@ Guía completa (página de presentación + instrucciones paso a paso): **https:/
 
 🎬 Video: https://youtube.com/shorts/PeuMRwf9BhI
 
-🧰 Medidor en línea (se abre en el navegador, sin instalar nada): **https://inematds.github.io/confere-agachamento/kit/medidor.html** (en portugués)
+🧰 Medidor en línea (se abre en el navegador, sin instalar nada): **https://inematds.github.io/confere-agachamento/kit/medidor.html?lang=es**
 
 ## Para empezar: pega este pedido en tu IA (Claude Code o Codex)
 
 ```
-Lee el repositorio https://github.com/inematds/confere-agachamento (el README, kit/medidor.html, kit/angulos.js y kit/checklist-espelho-ou-app.md). Explícame en palabras sencillas qué mide el medidor y qué no mide. No instales ni cambies nada hasta que yo te dé el visto bueno. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas, muéstrame que pasaron y abre el medidor en mi navegador. Después, guíame para grabar mi sentadilla de lado y de frente, y revisa el resultado conmigo. Si estoy pensando en comprar un espejo o una app de entrenamiento con cámara, revisa conmigo la lista de verificación punto por punto y calcula el costo total a 12 y 24 meses. Recuerda que esto no sustituye a un profesional de la educación física o de la salud.
+Lee el repositorio https://github.com/inematds/confere-agachamento (el README, kit/medidor.html, kit/angulos.js y kit/checklist-espelho-ou-app.es.md). Explícame en palabras sencillas qué mide el medidor y qué no mide. No instales ni cambies nada hasta que yo te dé el visto bueno. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas, muéstrame que pasaron y abre el medidor en mi navegador. Después, guíame para grabar mi sentadilla de lado y de frente, y revisa el resultado conmigo. Si estoy pensando en comprar un espejo o una app de entrenamiento con cámara, revisa conmigo la lista de verificación punto por punto y calcula el costo total a 12 y 24 meses. Recuerda que esto no sustituye a un profesional de la educación física o de la salud.
 ```
 
 ## Cómo usarlo sin instalar y dónde descargarlo
 
-- **¿Solo quieres usarlo, sin instalar nada?** Abre el [medidor en línea](https://inematds.github.io/confere-agachamento/kit/medidor.html) (en portugués).
+- **¿Solo quieres usarlo, sin instalar nada?** Abre el [medidor en línea](https://inematds.github.io/confere-agachamento/kit/medidor.html?lang=es).
   El cálculo se hace en tu navegador y el video se queda en tu dispositivo. Verificado el 15/12/2026.
 - **¿Dónde descargarlo?** El kit es una página que se abre en el navegador. Puedes descargarlo desde el repositorio:
   https://github.com/inematds/confere-agachamento
@@ -53,9 +53,9 @@ Lee el repositorio https://github.com/inematds/confere-agachamento (el README, k
 | `kit/medidor.html` | La página del medidor carga un video o una foto, congela el cuadro, registra los 3 puntos que marcas y muestra el resultado. Todo sucede en el navegador. |
 | `kit/angulos.js` | Los cálculos del medidor: `anguloJoelho(quadril, joelho, tornozelo)`, `avaliaProfundidade(angulo, alvo=90, folga=10)` y `desvioJoelho(quadril, joelho, tornozelo, perna, limite=5)`. Funciona en el navegador y en Node. |
 | `kit/teste.cjs` | 15 pruebas de los cálculos. |
-| `kit/checklist-espelho-ou-app.md` | La lista de verificación para revisar antes de pagar por un espejo o una app de entrenamiento con cámara. |
+| `kit/checklist-espelho-ou-app.es.md` | La lista de verificación para revisar antes de pagar por un espejo o una app de entrenamiento con cámara. |
 | `guia/` | La página de la guía (PT, `en/`, `es/`). |
-| `PLAYBOOK.md` | Los pasos para pasar de una carpeta vacía a un kit que funciona. |
+| `PLAYBOOK.md` | Los pasos para pasar de una carpeta vacía a un kit que funciona (en portugués). |
 
 ### Cómo funciona por dentro
 - **De lado:** se calcula el ángulo de la rodilla entre los vectores rodilla→cadera y rodilla→tobillo (`acos` del producto escalar).
@@ -77,7 +77,7 @@ y una selección de pierna no válida. El 15/12/2026 pasaron 15 de 15 pruebas.
 ```bash
 git clone https://github.com/inematds/confere-agachamento
 cd confere-agachamento
-xdg-open kit/medidor.html   # no Mac: open kit/medidor.html · no Windows: start kit\medidor.html
+xdg-open kit/medidor.html   # en Mac: open kit/medidor.html · en Windows: start kit\medidor.html
 ```
 
 ## El proceso, de principio a fin
@@ -89,7 +89,7 @@ xdg-open kit/medidor.html   # no Mac: open kit/medidor.html · no Windows: start
 | 3 | Pausar en el punto más bajo y marcar la cadera, la rodilla y el tobillo | — | 🧠 tú |
 | 4 | Calcular el ángulo o la desviación y mostrar el resultado | `kit/angulos.js` (en el navegador) | ⚙️ script |
 | 5 | Verificar los cálculos antes de cambiar el código | `node kit/teste.cjs` | ⚙️ script |
-| 6 | Revisar la lista de verificación antes de comprar un espejo o una app | `kit/checklist-espelho-ou-app.md` | 🧠 tú (o 🤖 la IA, con el pedido de arriba) |
+| 6 | Revisar la lista de verificación antes de comprar un espejo o una app | `kit/checklist-espelho-ou-app.es.md` | 🧠 tú (o 🤖 la IA, con el pedido de arriba) |
 | 7 | Publicar los cambios | `git push` (GitHub Pages publica la guía y el medidor) | ⚙️ GitHub Actions |
 
 ---

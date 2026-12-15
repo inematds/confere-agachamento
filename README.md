@@ -50,10 +50,10 @@ Leia o repositório https://github.com/inematds/confere-agachamento (o README, o
 ### Arquivos
 | Arquivo | O que faz |
 |---|---|
-| `kit/medidor.html` | A página do medidor: carrega vídeo ou foto, congela o quadro, recebe os 3 toques e mostra o resultado. Tudo no navegador. |
+| `kit/medidor.html` | A página do medidor: carrega vídeo ou foto, congela o quadro, recebe os 3 toques e mostra o resultado. Tudo no navegador. Em 3 idiomas: `?lang=pt`, `?lang=en`, `?lang=es`. |
 | `kit/angulos.js` | A conta: `anguloJoelho(quadril, joelho, tornozelo)`, `avaliaProfundidade(angulo, alvo=90, folga=10)` e `desvioJoelho(quadril, joelho, tornozelo, perna, limite=5)`. Funciona no navegador e no Node. |
 | `kit/teste.cjs` | 15 testes da conta. |
-| `kit/checklist-espelho-ou-app.md` | O checklist antes de pagar por espelho ou app de treino com câmera. |
+| `kit/checklist-espelho-ou-app.md` | O checklist antes de pagar por espelho ou app de treino com câmera (versões `.en.md` e `.es.md`). |
 | `guia/` | A página de guia (PT, `en/`, `es/`). |
 | `PLAYBOOK.md` | Da pasta vazia ao kit funcionando. |
 

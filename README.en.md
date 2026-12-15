@@ -18,17 +18,17 @@ Full guide (landing page and step-by-step instructions): **https://inematds.gith
 
 🎬 Video: https://youtube.com/shorts/PeuMRwf9BhI
 
-🧰 Online squat checker (opens in your browser, no installation needed): **https://inematds.github.io/confere-agachamento/kit/medidor.html** (in Portuguese)
+🧰 Online squat checker (opens in your browser, no installation needed): **https://inematds.github.io/confere-agachamento/kit/medidor.html?lang=en**
 
 ## To get started, paste this prompt into your AI assistant (Claude Code or Codex)
 
 ```
-Read the repository at https://github.com/inematds/confere-agachamento (the README, kit/medidor.html, kit/angulos.js, and kit/checklist-espelho-ou-app.md). Explain in plain language what the squat checker measures and what it doesn't measure. Don't install or change anything until I say yes. Once I say yes, download the kit to a folder of mine, run the tests and show me that they passed, and open the squat checker in my browser. Then guide me through recording my squat from the side and from the front, and help me interpret the result. If I'm thinking about buying a fitness mirror or a camera-based workout app, go through the checklist with me item by item and add up the costs over 12 and 24 months. Remind me that this doesn't replace a fitness or healthcare professional.
+Read the repository at https://github.com/inematds/confere-agachamento (the README, kit/medidor.html, kit/angulos.js, and kit/checklist-espelho-ou-app.en.md). Explain in plain language what the squat checker measures and what it doesn't measure. Don't install or change anything until I say yes. Once I say yes, download the kit to a folder of mine, run the tests and show me that they passed, and open the squat checker in my browser. Then guide me through recording my squat from the side and from the front, and help me interpret the result. If I'm thinking about buying a fitness mirror or a camera-based workout app, go through the checklist with me item by item and add up the costs over 12 and 24 months. Remind me that this doesn't replace a fitness or healthcare professional.
 ```
 
 ## How to use it without installing and where to download it
 
-- **Just want to use it without installing anything?** Open the [online squat checker](https://inematds.github.io/confere-agachamento/kit/medidor.html) (in Portuguese).
+- **Just want to use it without installing anything?** Open the [online squat checker](https://inematds.github.io/confere-agachamento/kit/medidor.html?lang=en).
   Your video stays on your device. The calculation runs in your browser. Verified on December 15, 2026.
 - **Where can I download it?** The kit is a web page you can open directly in your browser. The repository is
   https://github.com/inematds/confere-agachamento
@@ -53,9 +53,9 @@ Read the repository at https://github.com/inematds/confere-agachamento (the READ
 | `kit/medidor.html` | The squat checker page loads a video or photo, freezes the frame, takes three taps as input, and shows the result. Everything runs in the browser. |
 | `kit/angulos.js` | The calculations use `anguloJoelho(quadril, joelho, tornozelo)`, `avaliaProfundidade(angulo, alvo=90, folga=10)`, and `desvioJoelho(quadril, joelho, tornozelo, perna, limite=5)`. Works in the browser and in Node.js. |
 | `kit/teste.cjs` | 15 tests for the calculations. |
-| `kit/checklist-espelho-ou-app.md` | A checklist to use before paying for a fitness mirror or a camera-based workout app. |
+| `kit/checklist-espelho-ou-app.en.md` | A checklist to use before paying for a fitness mirror or a camera-based workout app. |
 | `guia/` | The guide page (PT, `en/`, `es/`). |
-| `PLAYBOOK.md` | From an empty folder to a working kit. |
+| `PLAYBOOK.md` | From an empty folder to a working kit (in Portuguese). |
 
 ### How it works
 - **Side view.** The knee angle is measured between the knee-to-hip and knee-to-ankle vectors (using `acos` with the dot product).
@@ -76,7 +76,7 @@ leg, outward knee movement, a wide stance (slanted line), and an invalid leg sel
 ```bash
 git clone https://github.com/inematds/confere-agachamento
 cd confere-agachamento
-xdg-open kit/medidor.html   # no Mac: open kit/medidor.html · no Windows: start kit\medidor.html
+xdg-open kit/medidor.html   # on Mac: open kit/medidor.html · on Windows: start kit\medidor.html
 ```
 
 ## The process from start to finish
@@ -88,7 +88,7 @@ xdg-open kit/medidor.html   # no Mac: open kit/medidor.html · no Windows: start
 | 3 | Pause at the lowest point and mark your hip, knee, and ankle | — | 🧠 You |
 | 4 | Calculate the angle or offset and display the result | `kit/angulos.js` (in the browser) | ⚙️ Script |
 | 5 | Verify the calculations before changing the code | `node kit/teste.cjs` | ⚙️ Script |
-| 6 | Go through the checklist before buying a fitness mirror or app | `kit/checklist-espelho-ou-app.md` | 🧠 You (or 🤖 your AI assistant using the prompt above) |
+| 6 | Go through the checklist before buying a fitness mirror or app | `kit/checklist-espelho-ou-app.en.md` | 🧠 You (or 🤖 your AI assistant using the prompt above) |
 | 7 | Publish changes | `git push` (GitHub Pages publishes the guide and squat checker) | ⚙️ GitHub Actions |
 
 ---
