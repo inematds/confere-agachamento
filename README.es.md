@@ -39,6 +39,22 @@ Lee el repositorio https://github.com/inematds/confere-agachamento (el README, k
 - **Detectar los puntos automáticamente.** Tú marcas la cadera, la rodilla y el tobillo. El medidor funciona sin IA.
 - **Contar repeticiones o avisarte durante el entrenamiento.** Revisas la sentadilla después, en el video.
 
+## Qué incluye el kit
+
+Este kit te ayuda a revisar tu sentadilla en casa con un video o una foto y a saber qué preguntar antes de pagar por un espejo o una app de entrenamiento con cámara. Para eso, recibes lo siguiente:
+
+**Las partes principales**
+
+- **[Medidor de lado](kit/medidor.html)**: muestra el ángulo de la rodilla a partir de los tres puntos que marcas y te dice si alcanzaste el ángulo objetivo o si te faltó bajar un poco más.
+- **[Medidor de frente](kit/medidor.html)**: muestra cuánto se desvió la rodilla de la línea entre la cadera y el tobillo y te avisa si el desvío hacia adentro supera el 5% del largo de la pierna.
+- **[Lista de verificación antes de comprar](kit/checklist-espelho-ou-app.es.md)**: te dice qué revisar antes de comprar un espejo o una app: cómo corrige tu postura, cómo usa la cámara en casa, cuánto cuesta y cuánto espacio necesitas. Está disponible en portugués, inglés y español.
+
+**Qué más incluye**
+
+- **[Cálculo del medidor](kit/angulos.js)**: calcula el ángulo y el desvío de la rodilla en un archivo separado que puedes leer y usar en otra página.
+- **[Pruebas del cálculo](kit/teste.cjs)**: comprueba el cálculo con 15 casos cuyos resultados ya se conocen. Solo esta parte requiere Node.js, un programa gratuito.
+- **[Playbook (en portugués)](PLAYBOOK.md)**: te enseña a armar el kit desde cero e incluye un texto listo para pedirle a tu IA que cree la página del medidor.
+
 ---
 
 ## Instalación técnica

@@ -39,6 +39,22 @@ Leia o repositório https://github.com/inematds/confere-agachamento (o README, o
 - **Achar os pontos sozinho.** Não tem IA: quem marca quadril, joelho e tornozelo é você.
 - **Contar repetições ou avisar durante o treino.** Aqui você confere depois, no vídeo.
 
+## O que vem no kit
+
+Este kit serve para você conferir o seu agachamento num vídeo ou foto, em casa, e saber o que perguntar antes de pagar por um espelho ou app com câmera. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Medidor de lado](kit/medidor.html)**: mostra o ângulo do joelho nos três pontos que você marca e diz se chegou ao alvo ou faltou descer.
+- **[Medidor de frente](kit/medidor.html)**: mostra quanto o joelho saiu da linha entre quadril e tornozelo e alerta se entrou mais de 5% para dentro.
+- **[Checklist antes de comprar](kit/checklist-espelho-ou-app.md)**: lista o que conferir num espelho ou app: correção, câmera em casa, custo e espaço; em português, inglês e espanhol.
+
+**O que vem junto**
+
+- **[A conta do medidor](kit/angulos.js)**: calcula o ângulo e o desvio do joelho num arquivo separado, que dá para ler e usar em outra página.
+- **[Testes da conta](kit/teste.cjs)**: confere a conta em 15 casos de resposta conhecida; só esta peça precisa do Node.js, um programa gratuito.
+- **[Playbook](PLAYBOOK.md)**: ensina a montar o kit do zero, com um pedido pronto para a sua IA criar a página do medidor.
+
 ---
 
 ## Instalação técnica

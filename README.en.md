@@ -39,6 +39,22 @@ Read the repository at https://github.com/inematds/confere-agachamento (the READ
 - **Find the points automatically.** The tool uses manual input. You mark your hip, knee, and ankle yourself.
 - **Count reps or alert you during a workout.** You review your form afterward using the recording.
 
+## What’s in the kit
+
+This kit helps you check your squat at home using a video or photo and know what to ask before paying for a workout mirror or app with a camera. Here’s what you get:
+
+**The main parts**
+
+- **[Side-view checker](kit/medidor.html)**: uses the three points you mark to show your knee angle and tell you whether you reached your target or needed to squat lower.
+- **[Front-view checker](kit/medidor.html)**: shows how far your knee is from the line between your hip and ankle and alerts you if it moved inward by more than 5% of your leg length.
+- **[Checklist before you buy](kit/checklist-espelho-ou-app.en.md)**: lists what to look for in a workout mirror or app, including form feedback, camera use at home, cost, and space requirements, in Portuguese, English, and Spanish.
+
+**What else is included**
+
+- **[The math behind the checker](kit/angulos.js)**: calculates your knee angle and how far your knee is from the line between your hip and ankle in a separate file you can read and reuse on another page.
+- **[Tests for the calculations](kit/teste.cjs)**: checks the math against 15 cases with known answers. Only this part requires Node.js, which is free.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: walks you through building the kit from scratch and includes a ready-to-use prompt for your AI tool to create the squat checker page.
+
 ---
 
 ## Technical setup
