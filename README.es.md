@@ -39,6 +39,13 @@ Lee el repositorio https://github.com/inematds/confere-agachamento (el README, k
 - **Detectar los puntos automáticamente.** Tú marcas la cadera, la rodilla y el tobillo. El medidor funciona sin IA.
 - **Contar repeticiones o avisarte durante el entrenamiento.** Revisas la sentadilla después, en el video.
 
+## Cuánto cuesta
+
+Nada: la guía, el medidor y la lista de verificación son gratuitos y no se cobra por usarlos. Solo necesitas un celular que grabe video y un navegador. La ayuda de la IA es opcional: si quieres, usa tu suscripción de Claude o de Codex. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Opcional: con la solicitud lista, la IA te explica el kit, te guía en la grabación, lee el resultado y repasa la lista de verificación contigo. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** El medidor calcula el ángulo y la desviación de la rodilla en tu navegador, sin IA. El video no se envía. La prueba del cálculo también se ejecuta en la computadora.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a revisar tu sentadilla en casa con un video o una foto y a saber qué preguntar antes de pagar por un espejo o una app de entrenamiento con cámara. Para eso, recibes lo siguiente:

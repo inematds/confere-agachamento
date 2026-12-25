@@ -39,6 +39,13 @@ Leia o repositório https://github.com/inematds/confere-agachamento (o README, o
 - **Achar os pontos sozinho.** Não tem IA: quem marca quadril, joelho e tornozelo é você.
 - **Contar repetições ou avisar durante o treino.** Aqui você confere depois, no vídeo.
 
+## Quanto custa
+
+Nada: o guia, o medidor e o checklist são gratuitos e não há cobrança por uso. Você só precisa de um celular que grave vídeo e de um navegador. A ajuda da IA é opcional: se quiser, ela usa a sua assinatura do Claude ou do Codex. Confira o preço no site oficial.
+
+- **🧠 IA:** Opcional: com o pedido pronto, a IA explica o kit, guia a gravação, lê o resultado e passa o checklist com você. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O medidor calcula o ângulo e o desvio do joelho no seu navegador, sem IA. O vídeo não é enviado. O teste da conta também roda no computador.
+
 ## O que vem no kit
 
 Este kit serve para você conferir o seu agachamento num vídeo ou foto, em casa, e saber o que perguntar antes de pagar por um espelho ou app com câmera. Para isso, você recebe:

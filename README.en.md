@@ -39,6 +39,13 @@ Read the repository at https://github.com/inematds/confere-agachamento (the READ
 - **Find the points automatically.** The tool uses manual input. You mark your hip, knee, and ankle yourself.
 - **Count reps or alert you during a workout.** You review your form afterward using the recording.
 
+## How much it costs
+
+Nothing: the guide, the checker, and the checklist are free, and there's no charge for using them. All you need is a phone that records video and a web browser. AI help is optional: if you want it, it uses your Claude or Codex subscription. Check the price on the official website.
+
+- **🧠 AI:** Optional: with the ready-made prompt, the AI explains the kit, guides you through recording, reads the result, and goes through the checklist with you. This uses up your plan's limit.
+- **⚙️ Software, no AI:** The checker calculates the angle and how far your knee moved inward in your browser, with no AI. Your video isn't uploaded. The math test also runs on your computer.
+
 ## What’s in the kit
 
 This kit helps you check your squat at home using a video or photo and know what to ask before paying for a workout mirror or app with a camera. Here’s what you get:
